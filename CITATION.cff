@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you cite this open reference dataset or study, please use the metadata below."
+title: "2026 U.S. Military ASVAB AFQT and 517 MOS Line Score Requirements Dataset"
+type: dataset
+authors:
+  - family-names: "Giron"
+    given-names: "Matthew D."
+    name-suffix: "MBA"
+version: "2026.12"
+date-released: "2026-12-09"
+url: "https://asvabservices.com/asvab-jobs-by-score"
+repository-code: "https://github.com/Mattg940/asvab-mos-score-requirements-2026"
+keywords:
+  - "asvab"
+  - "afqt"
+  - "military jobs"
+  - "mos score requirements"
+  - "open dataset"
+license: CC-BY-4.0
