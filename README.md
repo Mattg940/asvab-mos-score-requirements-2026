@@ -1,5 +1,7 @@
 # U.S. Military ASVAB MOS, Rating & AFSC Score Requirements Dataset (2026)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25025913.svg)](https://doi.org/10.5281/zenodo.25025913) [![Kaggle Dataset](https://img.shields.io/badge/Kaggle-Open%20Dataset-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/datasets/gironagencycom/2026-us-military-asvab-afqt-and-517-mos-line-scores)
+
 Open, structured CSV & JSON dataset of **517 enlisted military careers** across all six U.S. Armed Forces branches with qualifying ASVAB line score requirements, compiled from official recruiting manuals and branch career portals.
 
 - **Interactive Job Finder (filter by your AFQT & line scores):** [asvabservices.com/asvab-jobs-by-score](https://asvabservices.com/asvab-jobs-by-score)
@@ -32,3 +34,7 @@ Open, structured CSV & JSON dataset of **517 enlisted military careers** across 
 Released under **CC BY 4.0**. If you use this dataset in research, career counseling tools, or student guides, please link to [ASVAB Services](https://asvabservices.com/asvab-jobs-by-score).
 
 *Independent educational dataset; not affiliated with the U.S. Department of Defense.*
+
+## Permanent Archival Mirrors
+- **CERN Zenodo DOI:** [https://doi.org/10.5281/zenodo.25025913](https://doi.org/10.5281/zenodo.25025913) ([Zenodo Record 25025913](https://zenodo.org/records/25025913))
+- **Kaggle Open Dataset:** [https://www.kaggle.com/datasets/gironagencycom/2026-us-military-asvab-afqt-and-517-mos-line-scores](https://www.kaggle.com/datasets/gironagencycom/2026-us-military-asvab-afqt-and-517-mos-line-scores)
