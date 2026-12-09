@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>U.S. Military ASVAB MOS, Rating & AFSC Score Requirements (517 Jobs · 2026)</title>
+  <meta name="description" content="Search all 517 U.S. military ASVAB MOS, Rating, and AFSC qualifying line-score requirements in CSV/JSON format." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"U.S. Military ASVAB MOS & Line Score Requirements Dataset (2026)","description":"517 U.S. military jobs across 6 branches with published ASVAB composite line-score minimums.","license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Person","name":"Matthew Giron, MBA","url":"https://asvabservices.com/asvab-jobs-by-score"},"mainEntityOfPage":"https://asvabservices.com/asvab-jobs-by-score","distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"./asvab-jobs-517.csv"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"./asvab-jobs-517.json"}]}</script>
+  <style>
+    :root { --bg:#0b1220; --card:#111a2e; --line:#24324d; --text:#e8eefc; --muted:#9fb0d0; --acc:#38bdf8; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    main { max-width:1040px; margin:0 auto; padding:28px 18px 60px; }
+    .hero { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; margin-bottom:20px; }
+    h1 { margin:0 0 8px; font-size:1.65rem; }
+    p.sub { margin:0 0 14px; color:var(--muted); }
+    .btns { display:flex; flex-wrap:wrap; gap:10px; }
+    a.btn { display:inline-block; padding:9px 14px; border-radius:8px; text-decoration:none; font-weight:600; font-size:.92rem; border:1px solid var(--line); color:var(--text); }
+    a.btn.primary { background:var(--acc); color:#041320; border-color:var(--acc); }
+    .bar { display:flex; gap:10px; flex-wrap:wrap; margin:16px 0; }
+    input { flex:1; min-width:220px; padding:10px 12px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--text); font-size:.95rem; }
+    .meta { color:var(--muted); font-size:.88rem; margin-bottom:10px; }
+    .tbl-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:var(--card); }
+    table { width:100%; border-collapse:collapse; font-size:.9rem; }
+    th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { background:#0f182c; color:var(--muted); font-weight:600; }
+    a { color:var(--acc); }
+    footer { margin-top:24px; color:var(--muted); font-size:.85rem; }
+  </style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <h1>U.S. Military ASVAB MOS, Rating & AFSC Score Requirements (517 Jobs · 2026)</h1>
+    <p class="sub">Open, searchable dataset of 517 enlisted careers across Army, Navy, Air Force, Marine Corps, Space Force, and Coast Guard with official qualifying ASVAB line scores.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://asvabservices.com/asvab-jobs-by-score">Open Interactive ASVAB Job Finder (asvabservices.com)</a>
+      <a class="btn" href="https://asvabservices.com/asvab-score-calculator">AFQT & Line Score Calculator</a>
+      <a class="btn" href="https://asvabservices.com/asvab-practice-test">Free ASVAB Practice Test</a>
+      <a class="btn" href="./asvab-jobs-517.csv" download>Download CSV</a>
+      <a class="btn" href="./asvab-jobs-517.json" download>Download JSON</a>
+    </div>
+  </section>
+  <div class="bar"><input id="q" type="search" placeholder="Filter records live..." /></div>
+  <div class="meta" id="meta">Loading open dataset...</div>
+  <div class="tbl-wrap"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+  <footer>Open educational dataset (CC BY 4.0) maintained by <a href="https://asvabservices.com/asvab-jobs-by-score">Open Interactive ASVAB Job Finder (asvabservices.com)</a>.</footer>
+</main>
+<script>
+
+fetch("./asvab-jobs-517.json").then(r=>r.json()).then(d=>{
+  const rows = d.jobs || [];
+  document.getElementById("th").innerHTML = "<tr><th>Branch</th><th>Code</th><th>Job Title</th><th>Required ASVAB Line Scores</th><th>Details</th></tr>";
+  const draw = (q) => {
+    const t = q.trim().toLowerCase();
+    const f = t ? rows.filter(r => (r.branch+" "+r.code+" "+r.title+" "+r.line_score_requirement).toLowerCase().includes(t)) : rows;
+    document.getElementById("meta").textContent = "Showing " + Math.min(120, f.length) + " of " + f.length + " matching military jobs (Total: " + rows.length + ").";
+    document.getElementById("tb").innerHTML = f.slice(0, 120).map(r =>
+      "<tr><td>"+r.branch+"</td><td><strong>"+r.code+"</strong></td><td>"+r.title+"</td><td>"+r.line_score_requirement+"</td><td><a href='"+r.interactive_page+"'>View guide</a></td></tr>"
+    ).join("");
+  };
+  draw("");
+  document.getElementById("q").addEventListener("input", e => draw(e.target.value));
+});
+</script>
+</body>
+</html>
